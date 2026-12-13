@@ -1,0 +1,24 @@
+### 健康检查
+GET http://localhost:8080/api/health?userId=123&orderCount=5
+
+### 计算
+POST http://localhost:8080/api/calculate
+Content-Type: application/json
+
+{
+    "a": 8,
+    "b": 9,
+    "operator": "+",
+    "mode": "standard"
+}
+
+### 金融模式：除法保留两位小数
+POST http://localhost:8080/api/calculate
+Content-Type: application/json
+
+{
+    "a": 10,
+    "b": 3,
+    "operator": "/",
+    "mode": "financial"
+}
