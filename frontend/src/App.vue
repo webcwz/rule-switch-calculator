@@ -13,6 +13,7 @@ const calculationMode = ref('standard')
 const apiOperator = { '×': '*', '÷': '/' }
 const displayOperator = { '*': '×', '/': '÷' }
 const keyboardOperator = { '*': '×', '/': '÷' }
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
 
 function format(value) {
   if (!Number.isFinite(value)) return '错误'
@@ -59,7 +60,7 @@ function clearAll() {
 
 // 将操作数和运算符作为 JSON 发给后端，并返回后端计算的结果。
 async function requestCalculation(a, b, operator) {
-  const response = await fetch('/api/calculate', {
+  const response = await fetch(`${apiBaseUrl}/api/calculate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ a: Number(a), b: Number(b), operator, mode: calculationMode.value })

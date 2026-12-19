@@ -2,8 +2,6 @@ package com.example.calculator.controller;
 
 import com.example.calculator.model.CalculateRequest;
 import com.example.calculator.model.CalculateResponse;
-import com.example.calculator.model.HealthyReq;
-import com.example.calculator.model.HealthyRes;
 import com.example.calculator.service.StrategyCalculationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -26,9 +24,8 @@ public class CalculatorController {
     }
 
     @GetMapping("/health")
-    public HealthyRes health(HealthyReq healthyReq) {
-        double result = healthyReq.orderCount() * 2.0; // Example logic for health check
-        return new HealthyRes(result);
+    public Map<String, String> health() {
+        return Map.of("status", "ok");
     }
 
     /**
